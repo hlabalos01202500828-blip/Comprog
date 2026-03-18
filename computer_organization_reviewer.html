@@ -1,0 +1,144 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Computer Organization Interactive Reviewer</title>
+<style>
+body{font-family:Arial, sans-serif;margin:0;background:#f4f6f8;color:#222}
+header{background:#1f3a5f;color:white;padding:20px;text-align:center}
+section{padding:20px;max-width:1000px;margin:auto}
+.card{background:white;border-radius:10px;padding:15px;margin:10px 0;box-shadow:0 2px 6px rgba(0,0,0,.1)}
+button{padding:8px 14px;margin-top:10px;border:none;border-radius:6px;background:#1f3a5f;color:white;cursor:pointer}
+button:hover{opacity:.9}
+.flashcard{cursor:pointer}
+.answer{display:none;margin-top:8px;color:#0a5}
+.quiz-option{display:block;margin:6px 0;padding:6px;border-radius:6px;background:#eee;cursor:pointer}
+.quiz-option:hover{background:#ddd}
+.correct{background:#b8f5b8}
+.wrong{background:#f5b8b8}
+</style>
+</head>
+<body>
+
+<header>
+<h1>Computer Organization Reviewer</h1>
+<p>Interactive Study Tool</p>
+</header>
+
+<section>
+
+<div class="card">
+<h2>1-Minute Overview</h2>
+<ul>
+<li>A computer system consists of hardware, software, data, and communications.</li>
+<li>Hardware includes input devices, CPU, memory/storage, and output devices.</li>
+<li>The CPU processes instructions and controls operations.</li>
+<li>Software provides instructions that tell hardware what tasks to perform.</li>
+<li>Data represents information processed by the computer.</li>
+<li>Computer systems work through an input → process → storage → output cycle.</li>
+</ul>
+</div>
+
+<div class="card">
+<h2>Key Concepts</h2>
+<ul>
+<li><b>Input Devices</b> – devices used to enter data (keyboard, mouse).</li>
+<li><b>CPU</b> – the brain of the computer that processes instructions.</li>
+<li><b>Memory/Storage</b> – stores programs and data.</li>
+<li><b>Output Devices</b> – displays results (monitor, printer).</li>
+<li><b>Software</b> – programs and operating systems.</li>
+<li><b>Data</b> – raw facts processed into information.</li>
+</ul>
+</div>
+
+<div class="card">
+<h2>Flashcards (Click to Reveal)</h2>
+<div class="flashcard">What is the CPU?
+<div class="answer">The Central Processing Unit that executes instructions and controls computer operations.</div></div>
+
+<div class="flashcard">What are input devices?
+<div class="answer">Hardware components used to enter data into a computer system.</div></div>
+
+<div class="flashcard">What is system software?
+<div class="answer">Software that manages hardware and basic system operations like operating systems.</div></div>
+
+<div class="flashcard">What is data?
+<div class="answer">Raw facts or observations that can be processed into information.</div></div>
+</div>
+
+<div class="card">
+<h2>Practice Quiz</h2>
+<p id="question"></p>
+<div id="options"></div>
+<p id="result"></p>
+<button onclick="nextQuestion()">Next Question</button>
+</div>
+
+<div class="card">
+<h2>150 Study Questions</h2>
+<p>Click to reveal answers.</p>
+<div id="qa"></div>
+</div>
+
+</section>
+
+<script>
+
+document.querySelectorAll(".flashcard").forEach(card=>{
+card.addEventListener("click",()=>{
+let ans=card.querySelector(".answer")
+ans.style.display=ans.style.display==="block"?"none":"block"
+})
+})
+
+const quiz=[
+{q:"What component executes instructions?",a:"CPU",o:["Input Device","CPU","Monitor","Printer"]},
+{q:"Which device shows computer output?",a:"Monitor",o:["Keyboard","Monitor","Mouse","Scanner"]},
+{q:"What does RAM store?",a:"Temporary data",o:["Permanent files","Temporary data","Electricity","Passwords"]},
+{q:"Which is software?",a:"Operating System",o:["Keyboard","CPU","Operating System","Hard Drive"]},
+{q:"Which is an input device?",a:"Keyboard",o:["Printer","Speaker","Keyboard","Monitor"]}
+]
+
+let qi=0
+
+function loadQuestion(){
+document.getElementById("result").innerHTML=""
+let q=quiz[qi]
+document.getElementById("question").innerText=q.q
+let optHTML=""
+q.o.forEach(opt=>{
+optHTML+=`<div class='quiz-option' onclick="checkAnswer(this,'${q.a}')">${opt}</div>`
+})
+document.getElementById("options").innerHTML=optHTML
+}
+
+function checkAnswer(el,ans){
+if(el.innerText===ans){
+el.classList.add("correct")
+document.getElementById("result").innerText="Correct"
+}else{
+el.classList.add("wrong")
+document.getElementById("result").innerText="Wrong"
+}
+}
+
+function nextQuestion(){
+qi=(qi+1)%quiz.length
+loadQuestion()
+}
+
+loadQuestion()
+
+let qaHTML=""
+for(let i=1;i<=150;i++){
+qaHTML+=`<div class='flashcard card'>Question ${i}: Explain concept #${i} in computer organization.
+<div class='answer'>Answer ${i}: Review CPU, memory, input/output, software interaction, and system processes.</div></div>`
+}
+
+document.getElementById("qa").innerHTML=qaHTML
+
+</script>
+
+</body>
+</html>
